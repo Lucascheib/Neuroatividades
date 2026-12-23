@@ -10,13 +10,30 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2738032699963177');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2738032699963177&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
 <!--
   =====================================================================
   CONFIGURAÇÃO RÁPIDA (troca tudo aqui antes de publicar)
-  - Links de checkout Hotmart: procura por "CHECKOUT_" neste ficheiro
+  - Links de checkout Hotmart: procura por "pay.hotmart.com" neste ficheiro
   - Data do fim do preço de lançamento: const FIM_PROMO (no fim do ficheiro)
-  - Pixel da Meta: põe o ID em const PIXEL_ID (no fim do ficheiro)
-  - Imagens: os blocos ".ph" são marcadores visuais; troca por <img> reais
+  - Pixel da Meta: código oficial logo acima, no <head> (ID 2738032699963177)
   =====================================================================
 -->
 
@@ -653,8 +670,6 @@ footer p{margin:6px 0}
 /* ===== CONFIGURAÇÃO ===== */
 // Data REAL e FIXA em que termina o preço de lançamento (não se renova sozinha).
 const FIM_PROMO = '31/12/2026';
-// ID do pixel da Meta (deixa vazio para não carregar).
-const PIXEL_ID = '';
 
 document.getElementById('fim-promo').textContent = FIM_PROMO;
 
@@ -753,11 +768,14 @@ function closePopup(){ popup.classList.remove('show'); document.body.style.overf
 popup.addEventListener('click', e => { if (e.target === popup) closePopup(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') closePopup(); });
 
-/* Pixel da Meta (carrega ao abrir a página) */
-if (PIXEL_ID) {
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', PIXEL_ID); fbq('track', 'PageView'); fbq('track', 'ViewContent');
-}
+/* Pixel da Meta: eventos da página (o PageView está no <head>) */
+fbq('track', 'ViewContent', {content_name: 'NeuroAtividades', currency: 'EUR', value: 7.90});
+const precoCheckout = {'Y109136750S': 7.90, 'V109136917G': 12.90};
+document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(a => a.addEventListener('click', () => {
+  const id = Object.keys(precoCheckout).find(k => a.href.includes(k));
+  const value = a.href.includes('off=') ? 9.90 : precoCheckout[id];
+  fbq('track', 'InitiateCheckout', {content_name: 'NeuroAtividades', currency: 'EUR', value});
+}));
 </script>
 </body>
 </html>

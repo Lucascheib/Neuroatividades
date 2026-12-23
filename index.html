@@ -83,10 +83,10 @@ section{padding:64px 0}
 .ph small{font-size:.72rem;color:#7A6AA8;font-weight:600}
 
 /* HERO */
-header.hero{background:var(--teal1);padding-top:24px}
-.logo-row{text-align:center;padding:18px 0 6px}
-.logo{display:inline-flex;align-items:center;gap:10px;font:800 1.7rem var(--font-h);color:var(--purple);text-decoration:none}
-.logo .dot{width:44px;height:44px;border-radius:14px;background:var(--purple);color:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+header.hero{background:var(--teal1);padding-top:24px;overflow-x:clip}
+.logo-row{text-align:center;padding:14px 0 4px}
+.logo{display:inline-flex;align-items:center;gap:8px;font:800 1.35rem var(--font-h);color:var(--purple);text-decoration:none}
+.logo .dot{width:34px;height:34px;border-radius:11px;background:var(--purple);color:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:1.05rem}
 .logo b{color:var(--cta)}
 .hero-grid{display:grid;grid-template-columns:1.3fr .7fr;grid-template-areas:"copy img" "cta img";gap:8px 40px;align-items:center;padding:24px 0 56px}
 .hero-copy{grid-area:copy}.hero-cta{grid-area:cta;align-self:start}.hero-img{grid-area:img}
@@ -98,7 +98,7 @@ header.hero{background:var(--teal1);padding-top:24px}
 .trust .t-txt{font-size:.92rem;color:var(--gray)}
 .badge-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border-strong);background:#fff;border-radius:100px;padding:6px 12px;font-size:.78rem;font-weight:700;color:var(--dark)}
 .badge-pill svg{width:14px;height:14px}
-.hero-mock{display:block;width:100%;max-width:540px;height:auto;aspect-ratio:1/1;margin:0 auto;filter:drop-shadow(0 20px 40px rgba(57,15,150,.18))}
+.hero-mock{display:block;width:100%;max-width:540px;height:auto;aspect-ratio:1/1;margin:0 auto;filter:drop-shadow(0 20px 40px rgba(57,15,150,.18));transform:scale(1.15)}
 .pl-img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;margin:0 0 16px}
 .bonus-img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:12px;margin:0 auto 16px;box-shadow:0 6px 16px rgba(0,0,0,.08)}
 .about-img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:24px;box-shadow:0 12px 34px rgba(20,40,40,.1)}
@@ -278,7 +278,7 @@ footer p{margin:6px 0}
   .hero-copy{display:contents}
   .hero-copy h1{grid-area:h1;font-size:1.7rem;margin:0}
   .hero-copy p.sub{grid-area:sub;margin:0 auto;max-width:430px}
-  .hero-mock{max-width:400px}
+  .hero-mock{max-width:440px;transform:none}
   .trust{justify-content:center}
   .trust .badge-pill{display:none}
   .why-grid,.steps{grid-template-columns:1fr}
@@ -309,15 +309,15 @@ footer p{margin:6px 0}
   #urgency{font-size:12.5px}
   /* Hero no telemóvel: logótipo, headline, subheadline e mockup na primeira dobra */
   header.hero{padding-top:4px}
-  .logo-row{padding:12px 0 0}
-  .logo{font-size:1.35rem;gap:8px}
-  .logo .dot{width:34px;height:34px;border-radius:11px;font-size:1.05rem}
+  .logo-row{padding:10px 0 0}
+  .logo{font-size:1.1rem;gap:7px}
+  .logo .dot{width:28px;height:28px;border-radius:9px;font-size:.9rem}
   .hero .wrap{padding:0 16px}
   .hero-grid{gap:14px;padding:12px 0 36px}
   .hero-copy h1{font-size:min(5.3vw,1.45rem);line-height:1.25;letter-spacing:-.2px;margin:0;text-wrap:wrap}
   .hero-copy h1 .u{display:block;white-space:nowrap}
   .hero-copy p.sub{font-size:1rem;line-height:1.5;margin:0;max-width:none;text-wrap:balance}
-  .hero-mock{max-width:min(300px,34svh)}
+  .hero-mock{max-width:min(340px,40svh)}
   .bonus-grid{grid-template-columns:1fr}
   .btn{padding:18px 24px;font-size:1rem}}
 </style>

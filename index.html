@@ -92,14 +92,11 @@ header.hero{background:var(--teal1);padding-top:24px}
 /* O que recebes + carrossel */
 .receive{max-width:760px;margin:0 auto 34px;text-align:center;color:var(--gray);font-size:1.02rem;line-height:1.7}
 .receive p{margin:0 0 12px}
-.receive p.tipos{width:min(1000px,calc(100vw - 40px));margin-left:50%;transform:translateX(-50%);font-size:.98rem}
 .levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:820px;margin:-10px auto 30px}
 .lv{background:#fff;border:1px solid #EEF1F1;border-radius:16px;padding:14px 10px;text-align:center;box-shadow:0 6px 18px rgba(20,40,40,.05)}
 .lv b{display:block;font:800 .78rem var(--font-h);color:var(--purple);text-transform:uppercase;letter-spacing:.5px}
 .lv strong{display:block;font:800 1.1rem var(--font-h);color:var(--dark);margin:4px 0 2px}
 .lv span{font-size:.82rem;color:var(--gray)}
-.upgrade{background:#EAF8EF;border:1.5px dashed var(--green);border-radius:14px;padding:12px 14px;text-align:center;font-size:.95rem;line-height:1.45;color:var(--dark);margin:0 0 14px}
-.upgrade b{color:var(--green)}
 .extras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px}
 .extras figure{margin:0}
 .extras img{display:block;width:100%;height:auto;aspect-ratio:3/5;object-fit:cover;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.1)}
@@ -142,7 +139,9 @@ header.hero{background:var(--teal1);padding-top:24px}
 .dep-car-wrap{position:relative;max-width:1180px;margin:0 auto 30px}
 .dep-car{display:flex;gap:18px;overflow-x:auto;padding:8px 4px 18px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .dep-car::-webkit-scrollbar{display:none}
-.dep-img{width:320px;min-width:320px;border-radius:14px;display:block}
+.dep-car{align-items:flex-start}
+.dep-img{height:460px;width:auto;border-radius:14px;display:block}
+@media (max-width:520px){.dep-img{height:400px}}
 .dep{flex-shrink:0}
 .dep-in{background:#fff;border-radius:14px;padding:18px;border:2px dashed #C9B8F5}
 .dep-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
@@ -355,7 +354,6 @@ footer p{margin:6px 0}
     <h2 class="sec-title">O que vais <span class="hl">receber</span>?</h2>
     <div class="receive">
       <p>O NeuroAtividades é um caderno digital com <b>101 atividades lúdicas, progressivas e desafiantes</b>, organizado em 4 níveis por idade, dos 3 aos 14 anos. Imprimes as que quiseres, quantas vezes quiseres.</p>
-      <p class="tipos">Labirintos, jogos de memória, sequências lógicas, encontrar as diferenças, padrões, coordenação e emoções. Cada atividade leva 10 a 15 minutos e não precisa de materiais especiais: basta papel, lápis e lápis de cor.</p>
     </div>
     <!-- Níveis reais do caderno (idade impressa em cada página) -->
     <div class="levels">
@@ -502,7 +500,6 @@ footer p{margin:6px 0}
         <p class="price-old">De <s>59,90 €</s> por apenas</p>
         <p class="price-now">12,90 €</p>
         <p class="price-iva">Pagamento único · acesso vitalício</p>
-        <p class="upgrade">Por <b>só mais 5 €</b> do que o Básico, levas <b>+101 atividades</b>, <b>3 materiais extra</b> e os <b>3 bónus</b>.</p>
         <div class="extras">
           <figure><img src="img/capa-pack-atencao.webp" alt="Capa do Pack Atenção Especial com 101 atividades" loading="lazy" width="286" height="490"><figcaption>Pack Atenção Especial</figcaption></figure>
           <figure><img src="img/capa-guia-aplicacao.webp" alt="Capa do Guia de Aplicação Passo a Passo" loading="lazy" width="288" height="490"><figcaption>Guia de aplicação</figcaption></figure>
